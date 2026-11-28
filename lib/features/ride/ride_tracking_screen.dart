@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart' as ll;
 import 'package:flutter_map/flutter_map.dart';
 import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vio_city_clone/core/theme/app_theme.dart';
-import 'package:vio_city_clone/core/routes/app_router.dart';
 import 'package:vio_city_clone/core/services/local_notification_service.dart';
 import 'package:vio_city_clone/core/services/socket_service.dart';
 
@@ -27,7 +25,6 @@ class _RideTrackingScreenState extends State<RideTrackingScreen> {
   ll.LatLng? _captain;
   String? _driverName;
   String? _fare;
-  bool _loading = true;
 
   @override
   void initState() {
@@ -45,7 +42,6 @@ class _RideTrackingScreenState extends State<RideTrackingScreen> {
           _driverName = res.data['captain']?['fullname']?['firstname'] ?? 'Captain';
           _vehicle = res.data['captain']?['vehicle']?['plate'] ?? '';
           _fare = res.data['fare']?.toString() ?? '—';
-          _loading = false;
           if (res.data['pickupLocation'] != null) {
             _pickup = ll.LatLng(res.data['pickupLocation']['ltd'], res.data['pickupLocation']['lng']);
           }
@@ -58,7 +54,7 @@ class _RideTrackingScreenState extends State<RideTrackingScreen> {
         });
       }
     } catch (_) {
-      if (mounted) setState(() => _loading = false);
+      // Keep the last known ride state if the refresh fails.
     }
   }
 
@@ -142,7 +138,7 @@ class _RideTrackingScreenState extends State<RideTrackingScreen> {
                       const Text('Ride Status', style: TextStyle(color: VIOColors.vioTextPrimary, fontSize: 18, fontWeight: FontWeight.w700)),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                        decoration: BoxDecoration(color: _statusColor().withOpacity(0.2), borderRadius: BorderRadius.circular(6)),
+                        decoration: BoxDecoration(color: _statusColor().withValues(alpha: 0.2), borderRadius: BorderRadius.circular(6)),
                         child: Text(_status.toUpperCase(),
                             style: TextStyle(color: _statusColor(), fontSize: 11, fontWeight: FontWeight.w800)),
                       ),

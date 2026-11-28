@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vio_city_clone/core/theme/app_theme.dart';
-import 'package:vio_city_clone/core/routes/app_router.dart';
 import 'package:vio_city_clone/core/services/local_notification_service.dart';
 import 'package:vio_city_clone/core/services/socket_service.dart';
 

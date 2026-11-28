@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:dio/dio.dart';
 import 'package:vio_city_clone/core/theme/app_theme.dart';
-import 'package:vio_city_clone/core/routes/app_router.dart';
 
 class NotificationScreen extends StatefulWidget {
   final String recipientId;
@@ -39,7 +38,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
       leading: Container(
         width: 40,
         height: 40,
-        decoration: BoxDecoration(color: VIOColors.vioRed.withOpacity(0.2), borderRadius: BorderRadius.circular(10)),
+        decoration: BoxDecoration(color: VIOColors.vioRed.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(10)),
         child: const Icon(Icons.notifications, color: VIOColors.vioRed, size: 20),
       ),
       title: Text(n['title'] ?? 'Notification', style: const TextStyle(color: VIOColors.vioTextPrimary, fontWeight: FontWeight.w600)),

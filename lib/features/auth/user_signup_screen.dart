@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:dio/dio.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:vio_city_clone/core/theme/app_theme.dart';
-import 'package:vio_city_clone/core/routes/app_router.dart';
+import 'package:vio_city_clone/core/theme/vio_design_system.dart';
+import 'package:vio_city_clone/features/auth/vio_auth_scaffold.dart';
 
 class UserSignupScreen extends StatefulWidget {
   const UserSignupScreen({super.key});
@@ -22,37 +21,34 @@ class _UserSignupScreenState extends State<UserSignupScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: VIOColors.vioBlack,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(height: 20),
-                Container(width: 60, height: 60, decoration: BoxDecoration(color: VIOColors.vioOrange, shape: BoxShape.circle), child: const Icon(Icons.directions_car, color: VIOColors.black, size: 32)),
-                const SizedBox(height: 20),
-                const Text('Create Account', style: TextStyle(color: VIOColors.vioTextPrimary, fontSize: 28, fontWeight: FontWeight.w800)),
-                const SizedBox(height: 8),
-                const Text('Join VIO CITY today', style: TextStyle(color: VIOColors.vioTextSecondary, fontSize: 14)),
-                const SizedBox(height: 32),
-                TextFormField(controller: _name, decoration: const InputDecoration(labelText: 'Full Name'), validator: (v) => v!.isEmpty ? 'Enter name' : null),
-                const SizedBox(height: 16),
-                TextFormField(controller: _email, decoration: const InputDecoration(labelText: 'Email'), validator: (v) => v!.isEmpty ? 'Enter email' : null),
-                const SizedBox(height: 16),
-                TextFormField(controller: _phone, decoration: const InputDecoration(labelText: 'Phone Number'), validator: (v) => v!.isEmpty ? 'Enter phone' : null),
-                const SizedBox(height: 16),
-                TextFormField(controller: _pass, decoration: const InputDecoration(labelText: 'Password'), obscureText: true, validator: (v) => v!.isEmpty ? 'Enter password' : null),
-                const SizedBox(height: 24),
-                SizedBox(width: double.infinity, height: 56, child: ElevatedButton(onPressed: _loading ? null : _signup, child: _loading ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: VIOColors.black)) : const Text('Create Account'))),
-                const SizedBox(height: 16),
-                Row(mainAxisAlignment: MainAxisAlignment.center, children: [const Text('Already have account? ', style: TextStyle(color: VIOColors.vioTextSecondary)), TextButton(onPressed: () => context.go('/user/login'), child: const Text('Login', style: TextStyle(color: VIOColors.vioRed, fontWeight: FontWeight.w600)))]),
-              ],
-            ),
-          ),
+    return VioAuthScaffold(
+      eyebrow: 'JOIN VIO CITY',
+      title: 'Create your account.',
+      subtitle: 'Ride smarter across Maharashtra with VIO CITY.',
+      onBack: () => context.go('/welcome'),
+      child: Form(
+        key: _formKey,
+        child: Column(
+          children: [
+            VioTextField(controller: _name, label: 'Full name', hint: 'Your name', icon: Icons.person_outline_rounded, validator: (v) => (v == null || v.trim().isEmpty) ? 'Enter name' : null),
+            const SizedBox(height: 14),
+            VioTextField(controller: _email, label: 'Email address', hint: 'you@example.com', icon: Icons.alternate_email_rounded, keyboardType: TextInputType.emailAddress, validator: (v) => (v == null || v.trim().isEmpty) ? 'Enter email' : null),
+            const SizedBox(height: 14),
+            VioTextField(controller: _phone, label: 'Phone number', hint: '10-digit mobile', icon: Icons.phone_outlined, keyboardType: TextInputType.phone, validator: (v) => (v == null || v.trim().isEmpty) ? 'Enter phone' : null),
+            const SizedBox(height: 14),
+            VioTextField(controller: _pass, label: 'Password', hint: 'Create a password', icon: Icons.lock_outline_rounded, obscure: true, inputAction: TextInputAction.done, validator: (v) => (v == null || v.isEmpty) ? 'Enter password' : null),
+            const SizedBox(height: 26),
+            VioPrimaryButton(label: 'Create account', icon: Icons.arrow_forward_rounded, loading: _loading, onPressed: _signup),
+          ],
+        ),
+      ),
+      footer: Center(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Text('Already have an account? ', style: TextStyle(color: VIOColorsText.secondary, fontSize: 13)),
+            TextButton(onPressed: () => context.go('/user/login'), child: const Text('Sign in', style: TextStyle(color: VIOColorsText.accent, fontWeight: FontWeight.w700))),
+          ],
         ),
       ),
     );

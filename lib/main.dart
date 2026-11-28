@@ -1,7 +1,4 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:vio_city_clone/core/theme/app_theme.dart';
 import 'package:vio_city_clone/core/routes/app_router.dart';
 import 'package:vio_city_clone/core/services/local_notification_service.dart';

@@ -5,7 +5,6 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vio_city_clone/core/theme/app_theme.dart';
-import 'package:vio_city_clone/core/routes/app_router.dart';
 import 'package:vio_city_clone/core/services/local_notification_service.dart';
 import 'package:vio_city_clone/core/services/socket_service.dart';
 
@@ -146,7 +145,7 @@ class _CaptainRideScreenState extends State<CaptainRideScreen> {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                         decoration: BoxDecoration(
-                          color: _statusColor().withOpacity(0.2),
+                          color: _statusColor().withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(

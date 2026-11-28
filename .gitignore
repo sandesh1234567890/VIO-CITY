@@ -37,9 +37,11 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 /android/.gradle
+/android/.kotlin
 /android/local.properties
 /android/key.properties
 **/android/app/build/
+build_debug.log
 
 # iOS
 /ios/Pods/

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 /// ============================================================================
 /// VIO CITY — Design System & Color Theory
@@ -56,12 +55,10 @@ class VIOTheme {
         primary: VIOColors.vioRed,
         secondary: VIOColors.vioOrange,
         surface: VIOColors.vioSurface,
-        background: VIOColors.vioBlack,
         error: VIOColors.vioRed,
         onPrimary: VIOColors.vioTextOnRed,
         onSecondary: VIOColors.vioTextOnOrange,
         onSurface: VIOColors.vioTextPrimary,
-        onBackground: VIOColors.vioTextPrimary,
       ),
       appBarTheme: const AppBarTheme(
         backgroundColor: VIOColors.vioBlack,
@@ -119,8 +116,8 @@ class VIOTheme {
       ),
       dividerTheme: const DividerThemeData(color: VIOColors.vioSurfaceDivider, thickness: 1),
       switchTheme: SwitchThemeData(
-        thumbColor: MaterialStateProperty.resolveWith((states) => states.contains(MaterialState.selected) ? VIOColors.vioRed : VIOColors.vioTextMuted),
-        trackColor: MaterialStateProperty.resolveWith((states) => states.contains(MaterialState.selected) ? VIOColors.vioRed.withOpacity(0.3) : VIOColors.vioSurfaceDivider),
+        thumbColor: WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.selected) ? VIOColors.vioRed : VIOColors.vioTextMuted),
+        trackColor: WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.selected) ? VIOColors.vioRed.withValues(alpha: 0.3) : VIOColors.vioSurfaceDivider),
       ),
       chipTheme: ChipThemeData(
         backgroundColor: VIOColors.vioSurfaceLight,

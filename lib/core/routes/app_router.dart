@@ -13,6 +13,7 @@ import 'package:vio_city_clone/features/captain/ride/captain_ride_screen.dart';
 import 'package:vio_city_clone/features/ride/ride_tracking_screen.dart';
 import 'package:vio_city_clone/features/history/ride_history_screen.dart';
 import 'package:vio_city_clone/features/captain/history/captain_history_screen.dart';
+import 'package:vio_city_clone/features/learn/learn_screen.dart';
 
 final RouteObserver<ModalRoute<void>> appRouteObserver = RouteObserver<ModalRoute<void>>();
 
@@ -44,6 +45,7 @@ class AppRouter {
           return RideTrackingScreen(rideId: rideId, otp: otp);
         },
       ),
+      GoRoute(path: '/learn', builder: (context, state) => const LearnScreen()),
       GoRoute(path: '/history', builder: (context, state) => const RideHistoryScreen()),
       GoRoute(path: '/captain/history', builder: (context, state) => const CaptainHistoryScreen()),
       GoRoute(

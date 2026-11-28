@@ -37,7 +37,7 @@ class JWTUtils {
       final map = jsonDecode(decoded) as Map<String, dynamic>;
       final exp = map['exp'] as num?;
       if (exp == null) return true;
-      return DateTime.fromMillisecondsSinceEpoch((exp as num).toInt() * 1000).isBefore(DateTime.now());
+      return DateTime.fromMillisecondsSinceEpoch(exp.toInt() * 1000).isBefore(DateTime.now());
     } catch (_) {
       return true;
     }
