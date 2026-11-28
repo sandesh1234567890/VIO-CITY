@@ -1,0 +1,43 @@
+name: vio_city_clone
+description: VIO CITY - Uber-like ride hailing app with VIO CITY branding (Vacation India Online)
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  go_router: ^14.6.2
+  dio: ^5.7.0
+  shared_preferences: ^2.3.3
+  flutter_secure_storage: ^9.2.2
+  socket_io_client: ^3.0.2
+  geolocator: ^13.0.2
+  geocoding: ^3.0.0
+  flutter_map: ^6.1.0
+  latlong2: ^0.9.1
+  flutter_polyline_points: ^2.1.0
+  url_launcher: ^6.3.1
+  intl: ^0.19.0
+  pinput: ^5.0.0
+  flutter_svg: ^2.0.16
+  lottie: ^3.2.0
+  shimmer: ^3.0.0
+  permission_handler: ^11.3.1
+  flutter_local_notifications: ^17.2.2
+  google_fonts: ^6.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/icons/
+    - assets/logo/
